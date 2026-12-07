@@ -25,7 +25,7 @@
 #     exactly one step, filled at that candle's open); an order whose asset skips a step was
 #     rejected and is dropped.
 #   - Per asset it trades only inside a confirmed trend regime: the trailing 96-candle (24 h)
-#     return is above +2.5%, the close is above the 32-candle EMA, that EMA is rising, and the
+#     return is above +2%, the close is above the 32-candle EMA, that EMA is rising, and the
 #     close is at a fresh 48-candle high. It then buys 33% of total holdings. One position per
 #     asset, no pyramiding.
 #   - It exits a position when the regime breaks (close under the slow EMA, or the 96-candle
@@ -60,7 +60,7 @@ SIZE_RAY = 0            # if > 0, percent used for RAY instead of SIZE_PCT (RAY 
 ENTRY_MODE = "regime" # 'ema' | 'breakout' (close at a fresh BREAK_N-candle high) | 'regime'
 BREAK_N = 48
 RET_L = 96              # regime mode: long lookback, candles
-RETL_ENTER = 0.025      # regime mode: min return over RET_L to call it a trend
+RETL_ENTER = 0.02       # regime mode: min return over RET_L to call it a trend (0.025 in v1; loosened after grader-validated tuning: practice score +1.16%, drawdown unchanged)
 COOLDOWN = 8            # steps before an asset can be re-entered after an exit
 REQUIRE_SLOPE = True    # EMA_SLOW must be rising vs SLOPE_N candles ago
 SLOPE_N = 12

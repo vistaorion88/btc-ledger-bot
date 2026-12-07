@@ -20,7 +20,7 @@ read equity from this replica — the same quantity the scorer marks.
 An asset (ETH, SOL or RAY, each quoted in BTC) becomes tradable only when all of these hold
 on its candle line:
 
-- the trailing return over the last 96 candles (24 hours) is greater than +2.5%;
+- the trailing return over the last 96 candles (24 hours) is greater than +2%;
 - the close is above the 32-candle exponential moving average;
 - that EMA is rising compared with 12 candles ago;
 - the close is at a fresh 48-candle (12-hour) high.
